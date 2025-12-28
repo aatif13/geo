@@ -2,8 +2,6 @@
 
 **Geo-Sentinel India** is a next-generation **Disaster Intelligence Platform** designed to provide real-time situational awareness for emergency responders in India. It aggregates live data from verifiable sources, uses AI to summarize and localize intelligence, and offers a resilient, offline-ready command center.
 
-![Geo-Sentinel Dashboard](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm90Zm91bmQ/giphy.gif)
-*(Replace with actual screenshot)*
 
 ## 🚀 Key Features
 
