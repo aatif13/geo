@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MODERATE
+  LOW
+  UNKNOWN
+}
+
+enum EventStatus {
+  ACTIVE
+  RESOLVED
+  MONITORING
+}
+
+enum ResourceStatus {
+  AVAILABLE
+  EN_ROUTE
+  BUSY
+  OFFLINE
+}
+
+enum ResourceType {
+  AMBULANCE
+  FIRE
+  POLICE
+  RESCUE_TEAM
+  DRONE
+}
+
+model Event {
+  id          String      @id @default(uuid())
+  title       String
+  type        String      // e.g., "Flood", "Earthquake"
+  description String?
+  severity    Severity    @default(UNKNOWN)
+  status      EventStatus @default(ACTIVE)
+  latitude    Float
+  longitude   Float
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  alerts      Alert[]
+  resources   Resource[]
+}
+
+model Alert {
+  id          String   @id @default(uuid())
+  content     String
+  source      String   // "social", "camera", "sensor"
+  mediaUrl    String?
+  detectedSeverity Severity @default(UNKNOWN)
+  metadata    Json?    // Store AI analysis raw output
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  eventId     String?
+  event       Event?   @relation(fields: [eventId], references: [id])
+}
+
+model Resource {
+  id          String         @id @default(uuid())
+  name        String
+  type        ResourceType
+  status      ResourceStatus @default(AVAILABLE)
+  latitude    Float?
+  longitude   Float?
+  contact     String?
+
+  assignedEventId String?
+  assignedEvent   Event? @relation(fields: [assignedEventId], references: [id])
+}
